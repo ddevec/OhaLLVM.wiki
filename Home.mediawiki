@@ -1,4 +1,4 @@
-The SpecSFS repository contains a set of LLVM analysis tools including a context sensitive and context insensitive version of Andersen's Points-to analysis, and a backward static slicer.
+The OhaLLVM repository contains a set of LLVM analysis tools including a context sensitive and context insensitive version of Andersen's Points-to analysis, and a backward static slicer.
 
 The repository can run these analyses in either traditional mode, or including dynamic run-time information to create a predicated static analysis.
 
@@ -24,9 +24,9 @@ Checkout the tools:
 
 Add the following to your .bashrc (if using bash, otherwise add equivalent code to your shell of choice):
 
-    export SFS_DIR=<your specsfs build directory ex ~/specsfs/build>
+    export SFS_DIR=<your OhaLLVM build directory ex ~/OhaLLVM/build>
     export LLVM_DIR=<Your llvm prefix directory ex ~/llvm-3.1/prefix>
-    export SFS_TOOLS_DIR=<your sfs_bins dir checkout ex ~/sfs_bins>
+    export SFS_TOOLS_DIR=<your OhaLLVMTools dir checkout ex ~/OhaLLVMTools>
     export PATH=$PATH:$SFS_TOOLS_DIR:$LLVM_DIR/bin
     export LIBRARY_PATH=$LIBRARY_PATH:/usr/lib/x86_64-linux-gnu:$SFS_TOOLS_DIR:$LLVM_DIR/lib
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/x86_64-linux-gnu:$LLVM_DIR/lib
@@ -37,7 +37,7 @@ Then source your bashrc:
 
 Configure the analysis tools (requires cmake):
 
-    cd specsfs
+    cd OhaLLVM
     mkdir build
     cd build
     cmake ..
@@ -51,7 +51,7 @@ This section outlines how to run the analysis tools on your code...
 
 == Compiling Code Bases ==
 
-To run analyses tools on codebases the codebases must first be compiled into a monolithic llvm binary.  The sfs_bins repo has tools to do this.
+To run analyses tools on codebases the codebases must first be compiled into a monolithic llvm binary.  The OhaLLVMTools repo has tools to do this.
 
 Generally the approach is to convince your compilation suite to compile with my-llvm-clang, link with my-llvm-clang, and archive with my-llvm-ar.
 
