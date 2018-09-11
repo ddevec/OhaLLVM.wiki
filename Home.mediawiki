@@ -1,6 +1,6 @@
 The SpecSFS repository contains a set of LLVM analysis tools including a context sensitive and context insensitive version of Andersen's Points-to analysis, and a backward static slicer.
 
-The repository can run these analyses in either traditional mode, or including dynamic run-time information to create an optimistic static analysis.
+The repository can run these analyses in either traditional mode, or including dynamic run-time information to create a predicated static analysis.
 
 = Setting up the Repository =
 
@@ -87,15 +87,15 @@ Options include:
         -slice-reconstruct-outfile=X - Creates a reconstruction of the program from the slice
 
     Points-to:
-        -anders-no-spec - Disables optimistic analysis
+        -anders-no-spec - Disables predicated analysis
         -alias-test - Gathers statistics on alias information
         -dyn-alias-tester - Tests alias sets against dynamic profiled data (if available)
 
         -specsfs-do-inst - Instruments binary to check for invariant violations
 
-=== Running Optimistic Static Analysis ===
+=== Running Predicated Static Analysis ===
 
-To run optimistic static analysis you must first gather dynamic invariants
+To run predicated static analysis you must first gather dynamic invariants
 
     # No .bc in first arg
     #    Second arg (and beyond) are libraries that the program needs to be compiled with, like -pthreads or -lgtk
@@ -106,7 +106,7 @@ This will create 4 instrumented binaries:
     binname.preopt.edge   - Measures basic block use counts (for dead code elimination)
     binname.preoopt.indir  - Tracks indirect function calls (for indirect function call targets)
     binname.preopt.callstack - Gathers callstack checks     (for dead callstack elimination)
-    binname.preopt.alias    - Gathers alias information for the dyn alias checker (not needed for optimistic analysis)
+    binname.preopt.alias    - Gathers alias information for the dyn alias checker (not needed for predicated analysis)
 
 Run these analyses to gather likely invariants over your tests.  When run these analyses will gather likely invariants and save them into a likely invariant file.  This file can be specified through the environment variable SFS_LOGFILE at runtime:
 
