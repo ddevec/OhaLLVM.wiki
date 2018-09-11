@@ -2,7 +2,7 @@ The SpecSFS repository contains a set of LLVM analysis tools including a context
 
 The repository can run these analyses in either traditional mode, or including dynamic run-time information to create an optimistic static analysis.
 
-# Setting up the Repository
+= Setting up the Repository =
 
 First, download from gitlab:
 
@@ -45,11 +45,11 @@ Configure the analysis tools (requires cmake):
 
 Hopefully it built (but probably not).  If it didn't help figure out what was missing and either add steps to the wiki, or fix the broken source.
 
-# Running Analyses
+= Running Analyses =
 
 This section outlines how to run the analysis tools on your code...
 
-## Compiling Code Bases
+== Compiling Code Bases ==
 
 To run analyses tools on codebases the codebases must first be compiled into a monolithic llvm binary.  The sfs_bins repo has tools to do this.
 
@@ -62,9 +62,9 @@ For autotools and automake projects, the standard way to do this is:
 
 This should create in the binary directory a binary (like normal), and unoptimized .bc (llvm bitcode) file, and an optimized .preopt.bc file.  Your analysis should run on the .preopt.bc file
 
-## Using the analyses
+== Using the analyses ==
 
-### Running pure static analysis
+=== Running pure static analysis ===
 
 To run the pure static slicing analyses:
 
@@ -93,7 +93,7 @@ Options include:
 
         -specsfs-do-inst - Instruments binary to check for invariant violations
 
-### Running Optimistic Static Analysis
+=== Running Optimistic Static Analysis ===
 
 To run optimistic static analysis you must first gather dynamic invariants
 
