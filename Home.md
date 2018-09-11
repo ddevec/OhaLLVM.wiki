@@ -2,7 +2,7 @@ The SpecSFS repository contains a set of LLVM analysis tools including a context
 
 The repository can run these analyses in either traditional mode, or including dynamic run-time information to create an optimistic static analysis.
 
-= Setting up the Repository =
+# = Setting up the Repository =
 
 First, download from gitlab:
 
