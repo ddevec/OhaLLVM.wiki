@@ -4,9 +4,9 @@ The repository can run these analyses in either traditional mode, or including d
 
 = Setting up the Repository =
 
-First, download from gitlab:
+First, download from github:
 
-    git clone git@gitlab.endplay.eecs.umich.edu:ddevec/specsfs.git
+    git clone git@github.com:ddevec/OhaLLVM.git
 
 Install llvm-3.1
 
@@ -18,11 +18,11 @@ Install libbdd and gproftools:
 
 Checkout the tools:
 
-    git clone git@gitlab.endplay.eecs.umich.edu:ddevec/sfs_bins.git
+    git clone git@github:ddevec/OhaLLVMTools.git
 
 (Note: the tools require python and perl, install them if you don't have them)
 
-Add the following to your bashrc:
+Add the following to your .bashrc (if using bash, otherwise add equivalent code to your shell of choice):
 
     export SFS_DIR=<your specsfs build directory ex ~/specsfs/build>
     export LLVM_DIR=<Your llvm prefix directory ex ~/llvm-3.1/prefix>
